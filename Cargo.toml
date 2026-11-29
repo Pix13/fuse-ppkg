@@ -1,6 +1,6 @@
 [package]
 name = "fuse-ppkg"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 rust-version = "1.85"
 description = "Mount a PS5 game image (.pkg, .ffpkg, .exfat, .ffpfs, .ffpfsc) as a read-only FUSE filesystem"
@@ -10,9 +10,9 @@ repository = "https://github.com/Pix13/fuse-ppkg"
 [dependencies]
 fuser = { version = "0.15", default-features = false }
 libc = "0.2"
-ps5-dump-forge-fpkg = { git = "https://github.com/quer3q/ps5-dump-forge", rev = "8a3c7d3e4bfeac3b4ddf8e9ff020e819ae8ff1cd" }
-ps5upload-fpkg = { git = "https://github.com/quer3q/ps5-dump-forge", rev = "8a3c7d3e4bfeac3b4ddf8e9ff020e819ae8ff1cd" }
-ps5-dump-forge-pfs = { git = "https://github.com/quer3q/ps5-dump-forge", rev = "8a3c7d3e4bfeac3b4ddf8e9ff020e819ae8ff1cd" }
+ps5-dump-forge-fpkg = { git = "https://github.com/Pix13/ps5-dump-forge", rev = "f445ec4895356a8a3dab00f9a06680a63c0ebbc0" }
+ps5upload-fpkg = { git = "https://github.com/Pix13/ps5-dump-forge", rev = "f445ec4895356a8a3dab00f9a06680a63c0ebbc0" }
+ps5-dump-forge-pfs = { git = "https://github.com/Pix13/ps5-dump-forge", rev = "f445ec4895356a8a3dab00f9a06680a63c0ebbc0" }
 
 
 [profile.release]

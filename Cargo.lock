@@ -188,7 +188,7 @@ dependencies = [
 
 [[package]]
 name = "fuse-ppkg"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "fuser",
  "libc",
@@ -378,7 +378,7 @@ dependencies = [
 [[package]]
 name = "ps5-dump-forge-fpkg"
 version = "0.5.5"
-source = "git+https://github.com/quer3q/ps5-dump-forge?rev=8a3c7d3e4bfeac3b4ddf8e9ff020e819ae8ff1cd#8a3c7d3e4bfeac3b4ddf8e9ff020e819ae8ff1cd"
+source = "git+https://github.com/Pix13/ps5-dump-forge?rev=f445ec4895356a8a3dab00f9a06680a63c0ebbc0#f445ec4895356a8a3dab00f9a06680a63c0ebbc0"
 dependencies = [
  "ps5upload-fpkg",
 ]
@@ -386,7 +386,7 @@ dependencies = [
 [[package]]
 name = "ps5-dump-forge-patch"
 version = "0.5.5"
-source = "git+https://github.com/quer3q/ps5-dump-forge?rev=8a3c7d3e4bfeac3b4ddf8e9ff020e819ae8ff1cd#8a3c7d3e4bfeac3b4ddf8e9ff020e819ae8ff1cd"
+source = "git+https://github.com/Pix13/ps5-dump-forge?rev=f445ec4895356a8a3dab00f9a06680a63c0ebbc0#f445ec4895356a8a3dab00f9a06680a63c0ebbc0"
 dependencies = [
  "crc32fast",
 ]
@@ -394,7 +394,7 @@ dependencies = [
 [[package]]
 name = "ps5-dump-forge-pfs"
 version = "0.5.5"
-source = "git+https://github.com/quer3q/ps5-dump-forge?rev=8a3c7d3e4bfeac3b4ddf8e9ff020e819ae8ff1cd#8a3c7d3e4bfeac3b4ddf8e9ff020e819ae8ff1cd"
+source = "git+https://github.com/Pix13/ps5-dump-forge?rev=f445ec4895356a8a3dab00f9a06680a63c0ebbc0#f445ec4895356a8a3dab00f9a06680a63c0ebbc0"
 dependencies = [
  "flate2",
  "ps5-dump-forge-patch",
@@ -404,7 +404,7 @@ dependencies = [
 [[package]]
 name = "ps5upload-fpkg"
 version = "7.0.22"
-source = "git+https://github.com/quer3q/ps5-dump-forge?rev=8a3c7d3e4bfeac3b4ddf8e9ff020e819ae8ff1cd#8a3c7d3e4bfeac3b4ddf8e9ff020e819ae8ff1cd"
+source = "git+https://github.com/Pix13/ps5-dump-forge?rev=f445ec4895356a8a3dab00f9a06680a63c0ebbc0#f445ec4895356a8a3dab00f9a06680a63c0ebbc0"
 dependencies = [
  "aes",
  "crc32fast",
@@ -426,7 +426,7 @@ dependencies = [
 [[package]]
 name = "ps5upload-pkg"
 version = "7.0.22"
-source = "git+https://github.com/quer3q/ps5-dump-forge?rev=8a3c7d3e4bfeac3b4ddf8e9ff020e819ae8ff1cd#8a3c7d3e4bfeac3b4ddf8e9ff020e819ae8ff1cd"
+source = "git+https://github.com/Pix13/ps5-dump-forge?rev=f445ec4895356a8a3dab00f9a06680a63c0ebbc0#f445ec4895356a8a3dab00f9a06680a63c0ebbc0"
 dependencies = [
  "aes",
  "blake3",

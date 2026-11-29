@@ -1,0 +1,42 @@
+name: release
+
+# Tagged builds only: the musl binary and its checksum are the release assets.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  musl:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the musl target and toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup target add x86_64-unknown-linux-musl
+          sudo apt-get update
+          sudo apt-get install -y musl-tools
+      - name: Test
+        run: cargo test --all-targets
+      - name: Build the static-pie binary
+        env:
+          RUSTFLAGS: -C target-feature=+crt-static -C relocation-model=pic -C link-arg=-static-pie
+        run: |
+          cargo build --release --target x86_64-unknown-linux-musl
+          file target/x86_64-unknown-linux-musl/release/fuse-ppkg
+          ldd target/x86_64-unknown-linux-musl/release/fuse-ppkg || true
+      - name: Name and checksum the asset
+        run: |
+          cd target/x86_64-unknown-linux-musl/release
+          cp fuse-ppkg fuse-ppkg-x86_64-linux-musl
+          sha256sum fuse-ppkg-x86_64-linux-musl > fuse-ppkg-x86_64-linux-musl.sha256
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --generate-notes \
+            target/x86_64-unknown-linux-musl/release/fuse-ppkg-x86_64-linux-musl \
+            target/x86_64-unknown-linux-musl/release/fuse-ppkg-x86_64-linux-musl.sha256
