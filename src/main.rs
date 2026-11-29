@@ -21,7 +21,7 @@ fn usage() -> ! {
     eprintln!(
         "usage:\n  \
          fuse-ppkg mount GAME.pkg MOUNTPOINT [--passcode P] [--uid N] [--gid N] [--cache-mb N] \
-         [--readahead-mb N] [--auto-unmount]\n  \
+         [--readahead-mb N] [--auto-unmount] [--allow-other]\n  \
          fuse-ppkg list GAME.pkg [--passcode P]\n  \
          fuse-ppkg unmount MOUNTPOINT"
     );
@@ -41,6 +41,7 @@ struct Args {
     workers: usize,
     format: fuse_ppkg::Format,
     auto_unmount: bool,
+    allow_other: bool,
 }
 
 fn parse_args() -> Args {
@@ -57,6 +58,7 @@ fn parse_args() -> Args {
         workers: 4,
         format: fuse_ppkg::Format::Auto,
         auto_unmount: false,
+        allow_other: false,
     };
     let mut it = std::env::args().skip(1);
     while let Some(arg) = it.next() {
@@ -92,6 +94,7 @@ fn parse_args() -> Args {
                     .unwrap_or_else(|_| usage())
             }
             "--auto-unmount" => args.auto_unmount = true,
+            "--allow-other" => args.allow_other = true,
             "-h" | "--help" => usage(),
             _ => args.positional.push(arg),
         }
@@ -156,6 +159,9 @@ fn mount(a: &Args) {
             "max_read={}",
             a.max_read_kb << 10
         )));
+    }
+    if a.allow_other {
+        opts.push(MountOption::AllowOther);
     }
     if a.auto_unmount {
         opts.push(MountOption::AutoUnmount);
